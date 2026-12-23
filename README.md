@@ -1,105 +1,265 @@
-# PAYGLE GUARDIAN
+# 🛡️ PAYGLE GUARDIAN
+### Your Money. Your Protection. Your Intelligence.
 
-**Your Money. Your Protection. Your Intelligence.**  
-*Paytm Build for India AI Hackathon — Mumbai Edition*
+**An AI-powered financial protection and intelligence platform built for the Paytm Build for India AI Hackathon — Mumbai Edition.**
 
-> "Payments should not end when money leaves your account. Paygle stays with you before, during and after every important financial decision."
+> Payments shouldn't end when money leaves your account. Paygle Guardian stays with you before, during, and after every important financial decision.
 
-Paygle Guardian is an AI-powered financial protection and intelligence platform built around the theme **"A reason to open Paytm every week"** and **"Trust as a product feature."**
+## 🚀 Overview
 
----
+Digital payments have made transactions faster and more convenient, but users still face critical challenges: fraudulent payment requests, suspicious transactions, failed payments, delayed refunds, and a lack of meaningful financial guidance.
 
-## Core Modules
+Most payment applications focus on completing transactions. **Paygle Guardian focuses on protecting the user throughout the entire financial journey.**
 
-1. **Paygle Pulse (`client/src/pages/PulsePage.tsx`, `server/src/services/pulseService.ts`)**
-   - Total incoming/outgoing cash flow, daily & weekly Recharts visualizations, 30-day category breakdown, recurring bill detection, 14-day upcoming obligations reserve, safe discretionary balance, and explainable spending insights.
-2. **Paygle Shield (`client/src/pages/ShieldPage.tsx`, `server/src/services/shieldService.ts`)**
-   - **Before Payment**: Interactive Pre-Payment Risk Check for unfamiliar UPI IDs, abnormal amounts, and social-engineering keywords.
-   - **During / After Payment**: Deterministic fraud rules + statistical z-score anomaly detection (never LLM-invented scores) returning risk category, score, verifiable evidence, uncertainty-aware explanation, and verification steps.
-3. **Paygle Resolve (`client/src/pages/ResolvePage.tsx`, `server/src/services/resolveService.ts`)**
-   - Tracks `SUCCESS`, `PENDING`, `FAILED`, `FAILED_DEBITED`, `REFUND_INITIATED`, `REFUND_PENDING`, `REFUND_COMPLETED`, and `DUPLICATE` payments.
-   - Includes a resolution assistant, refund timelines, simulated support ticket creation (`PG-CASE-XXXXXX`), and real-world NPCI/RBI Ombudsman escalation guidance.
-4. **Paygle AI Companion (`client/src/pages/AiCompanionPage.tsx`, `server/src/services/aiService.ts`)**
-   - Multilingual (**English, Hindi, Marathi**) assistant backed by 7 structured ledger tools (`get_transactions`, `analyse_spending`, `get_pending_refunds`, `analyse_transaction_risk`, `get_upcoming_expenses`, `create_support_ticket`, `get_support_ticket_status`), PII redaction, Web Speech API voice input/output where supported, and a deterministic data-backed fallback when `GEMINI_API_KEY` is omitted.
-5. **Weekly Financial Health Report (`client/src/pages/WeeklyReportPage.tsx`, `server/src/services/weeklyReportService.ts`)**
-   - Weekly payment health score, top category, unusual alerts, payment problems, pending refunds, upcoming recurring obligations, and 3 prioritized actions.
-6. **Security & Permissions (`client/src/pages/SecuritySettingsPage.tsx`, `server/src/routes/securityRoutes.ts`)**
-   - Toggleable consent controls, audit log viewer, implemented vs. planned security disclosure, data wipe workflow, and one-click demo data restore.
+Built around the themes of **"A Reason to Open Paytm Every Week"** and **"Trust as a Product Feature,"** Paygle Guardian transforms financial activity into actionable intelligence through AI-powered assistance, deterministic fraud detection, payment resolution tracking, and personalized financial insights.
+
+Our goal is simple:
+
+**Move beyond payments. Build financial confidence.**
 
 ---
 
-## Tech Stack
+## 💡 The Problem We're Solving
 
-- **Frontend**: React 19, TypeScript, Vite, Tailwind CSS v4, Recharts, Lucide Icons, React Router
-- **Backend**: Node.js (v26 LTS), Express, TypeScript, Zod, Helmet, `node:sqlite`
-- **Cloud Schema Ready**: PostgreSQL / Supabase RLS schema included in `supabase/schema.sql`
-- **AI**: Google Gemini API (`gemini-2.5-flash`) with function calling + local deterministic fallback
+Users frequently encounter problems that existing payment experiences don't fully address:
+
+- **Before payment:** How can users identify suspicious UPI IDs or potentially fraudulent payment requests?
+- **During payment:** How can unusual transaction patterns be identified before they become serious financial risks?
+- **After payment:** What happens when money is deducted but the transaction fails?
+- **Financial awareness:** How can users understand their spending habits and prepare for upcoming expenses?
+- **Customer support:** How can users get clear, actionable guidance instead of navigating complicated complaint processes?
+
+## 🎯 Our Solution
+
+Paygle Guardian provides six interconnected modules that turn everyday payment activity into a smarter financial protection experience.
+
+## ✨ Core Features
+
+### 1. Paygle Pulse — Financial Intelligence
+**Understand your money before it disappears.**
+
+- Incoming and outgoing cash-flow analysis.
+- Daily and weekly spending visualizations.
+- 30-day category-wise expense breakdown.
+- Automatic recurring payment detection.
+- Upcoming 14-day financial obligations.
+- Safe discretionary balance calculation.
+- Explainable, personalized spending insights.
+
+**Key value:** Helps users understand where their money goes and how much they can safely spend.
+
+Implementation:
+- Frontend: `client/src/pages/PulsePage.tsx`
+- Backend: `server/src/services/pulseService.ts`
+
+### 2. Paygle Shield — Intelligent Payment Protection
+**Your first line of defence against suspicious payments.**
+
+**Before Payment**
+- Interactive pre-payment risk assessment.
+- Unfamiliar UPI ID detection.
+- Unusual transaction amount checks.
+- Social-engineering keyword detection.
+- Actionable verification recommendations.
+
+**During and After Payment**
+- Deterministic fraud detection rules.
+- Statistical Z-score anomaly detection.
+- Risk categories and explainable risk scores.
+- Verifiable evidence behind each alert.
+- Uncertainty-aware explanations and recommended actions.
+
+Importantly, risk scores are generated using defined rules and statistical analysis, not invented by an LLM.
+
+**Key value:** Makes payment risks easier to understand before users make potentially harmful decisions.
+
+Implementation:
+- Frontend: `client/src/pages/ShieldPage.tsx`
+- Backend: `server/src/services/shieldService.ts`
+
+### 3. Paygle Resolve — Payment & Refund Recovery
+**Because a failed payment should never leave users confused.**
+
+Tracks the complete simulated payment lifecycle:
+
+`SUCCESS` · `PENDING` · `FAILED` · `FAILED_DEBITED` · `REFUND_INITIATED` · `REFUND_PENDING` · `REFUND_COMPLETED` · `DUPLICATE`
+
+Features:
+- Intelligent payment issue diagnosis.
+- Failed-but-debited transaction identification.
+- Refund status and timeline tracking.
+- AI-assisted resolution guidance.
+- Simulated support ticket generation.
+- Unique case IDs (`PG-CASE-XXXXXX`).
+- Step-by-step reconciliation simulation.
+- NPCI and RBI Ombudsman escalation guidance.
+
+**Key value:** Gives users visibility into payment problems and a structured path towards resolution.
+
+Implementation:
+- Frontend: `client/src/pages/ResolvePage.tsx`
+- Backend: `server/src/services/resolveService.ts`
+
+### 4. Paygle AI Companion — Your Personal Financial Assistant
+**Ask questions about your money. Get answers grounded in your financial data.**
+
+A multilingual financial assistant supporting:
+- English
+- हिन्दी
+- मराठी
+
+The assistant uses seven structured ledger tools:
+
+1. `get_transactions`
+2. `analyse_spending`
+3. `get_pending_refunds`
+4. `analyse_transaction_risk`
+5. `get_upcoming_expenses`
+6. `create_support_ticket`
+7. `get_support_ticket_status`
+
+Additional capabilities:
+- Google Gemini API integration.
+- Function calling for structured financial operations.
+- PII redaction.
+- Voice input and output using the Web Speech API, where supported.
+- Tool execution traces for transparency.
+- Deterministic, data-backed fallback when the Gemini API key is unavailable.
+
+**Example user query:**
+
+"Analyse my financial activity and tell me what I should be careful about this week."
+
+The assistant uses available financial tools to generate a response based on actual demo ledger records rather than fabricating transaction figures.
+
+Implementation:
+- Frontend: `client/src/pages/AiCompanionPage.tsx`
+- Backend: `server/src/services/aiService.ts`
+
+### 5. Weekly Financial Health Report
+**A reason to check your financial health every week.**
+
+Provides a consolidated financial report containing:
+
+- Weekly financial health score.
+- Highest-spending category.
+- Unusual transaction alerts.
+- Payment problems and pending refunds.
+- Upcoming recurring obligations.
+- Three prioritized financial recommendations.
+
+**Key value:** Converts transaction history into practical actions users can take to improve their financial habits.
+
+Implementation:
+- Frontend: `client/src/pages/WeeklyReportPage.tsx`
+- Backend: `server/src/services/weeklyReportService.ts`
+
+### 6. Security & Privacy — Trust by Design
+**Financial intelligence should never come at the cost of user privacy.**
+
+Features:
+- User-controlled consent settings.
+- Toggleable AI financial analysis permissions.
+- Audit log viewer.
+- Consent enforcement for protected AI operations.
+- Data wipe workflow.
+- One-click synthetic demo data restoration.
+- Transparent disclosure of implemented and planned security capabilities.
+
+**Key value:** Gives users visibility and control over how their financial information is accessed.
+
+Implementation:
+- Frontend: `client/src/pages/SecuritySettingsPage.tsx`
+- Backend: `server/src/routes/securityRoutes.ts`
 
 ---
 
-## Setup & Running Locally
+## 🏗️ Technology Stack
 
-### 1. Environment Variables
-Copy `.env.example` to `.env`:
+| Layer | Technologies |
+|---|---|
+| Frontend | React 19, TypeScript, Vite |
+| Styling | Tailwind CSS v4 |
+| Visualizations | Recharts |
+| Icons | Lucide React |
+| Routing | React Router |
+| Backend | Node.js, Express, TypeScript |
+| Validation | Zod |
+| Database | SQLite (`node:sqlite`) |
+| Cloud-ready schema | PostgreSQL / Supabase |
+| AI Engine | Google Gemini 2.5 Flash |
+| AI Integration | Function Calling |
+| Voice | Web Speech API |
+
+### Architecture
+
+```text
+              USER
+                |
+                v
+       PAYGLE GUARDIAN UI
+        React + TypeScript
+                |
+                v
+         EXPRESS REST API
+                |
+       +--------+---------+
+       |        |         |
+       v        v         v
+     PULSE    SHIELD    RESOLVE
+       |        |         |
+       +--------+---------+
+                |
+       +--------+---------+
+       |                  |
+       v                  v
+   AI COMPANION       FINANCIAL
+   GEMINI API         DATABASE
+       |                  |
+       v                  v
+  7 LEDGER TOOLS     SQLITE / SEED DATA
+       |
+       v
+  WEEKLY REPORT
+  SECURITY & PRIVACY
+```
+
+---
+
+## ⚙️ Getting Started
+
+### Prerequisites
+
+- Node.js and npm.
+- Git.
+- A code editor such as VS Code.
+
+### 1. Clone the Repository
+
+```bash
+git clone <YOUR_REPOSITORY_URL>
+cd paygle-guardian
+```
+
+### 2. Configure Environment Variables
+
+Copy the example environment file:
+
 ```bash
 cp .env.example .env
 ```
-*(Optional)* Set `GEMINI_API_KEY` in `.env` for live Gemini synthesis. Without a key, Paygle AI automatically runs its deterministic tool-backed local engine—never fabricating numbers.
 
-### 2. Install & Run
+Add your Gemini API key if you want live Gemini-powered responses:
+
+```env
+GEMINI_API_KEY=your_gemini_api_key
+```
+
+The Gemini integration is optional. Without the key, the application automatically uses its deterministic, tool-backed local engine.
+
+### 3. Install Dependencies
+
 ```bash
 npm install
 npm --prefix server install
-npm --prefix client install
-npm run dev
-```
-- Frontend dev server: `http://localhost:5173`
-- Backend REST API: `http://localhost:4000`
-
-### 3. Run Automated Tests
-```bash
-npm test
-```
-
-### 4. Database Setup
-- **Local Development**: Automatically initializes and seeds `./server/data/paygle.db` on startup (`server/src/db/seed.ts`) with 110+ synthetic Indian UPI transactions for `aarav.demo@paygle.in` and 44 isolated transactions for `priya.demo@paygle.in`.
-- **Supabase / PostgreSQL**: Run `supabase/schema.sql` in your Supabase SQL Editor to provision tables, constraints, indexes, and Row Level Security policies.
-
----
-
-## Flagship Demo Walkthrough (Judge Script)
-
-1. Open `http://localhost:5173` and click **Enter Interactive Demo** (signs in as **Aarav Kulkarni**; password for manual login is `PaygleDemo@2026`).
-2. Review the **Dashboard** KPIs, recent ledger, and simulate a custom UPI payment if desired.
-3. Open **Paygle Shield**: inspect the flagged late-night `₹14,800` transfer and duplicate `₹2,499` debit, then test the **Pre-Payment Risk Check** with an unfamiliar UPI ID.
-4. Open **Paygle Resolve**: query *"My ₹1,500 payment failed, but the money was deducted"*, inspect the IRCTC `FAILED_DEBITED` diagnosis and refund timeline, and click **Create Support Ticket (Simulated)**. On the ticket detail page, click **Simulate Next Reconciliation Step**.
-5. Open **Paygle AI**: ask *"Analyse my financial activity and tell me what I should be careful about this week."* Toggle between **English**, **हिन्दी**, and **मराठी** to see live multilingual responses and tool execution traces.
-6. Open **Weekly Report** to inspect the weekly health score and 3 prioritized actions.
-7. Open **Security & Privacy** to revoke `ai_financial_analysis`, verify AI blocks ledger reads, inspect the audit log, and restore consent or reset demo data.
-
----
-
-## API Reference
-
-| Endpoint | Method | Description |
-| --- | --- | --- |
-| `/api/health` | `GET` | Service health & AI configuration status |
-| `/api/auth/demo` | `POST` | One-click demo sign-in (`aarav` \| `priya`) |
-| `/api/auth/login` / `register` / `logout` / `me` | `POST`/`GET` | Session auth |
-| `/api/auth/demo-reset` | `POST` | One-click synthetic dataset reset |
-| `/api/transactions` / `/:id` / `/simulate` | `GET`/`POST` | Ledger queries, details & live simulation |
-| `/api/pulse/overview` | `GET` | Cash-flow, categories, recurring bills & insights |
-| `/api/shield/alerts` / `/scan` / `/precheck` | `GET`/`POST` | Deterministic risk evaluation & alerts |
-| `/api/resolve/overview` / `/diagnose/:id` | `GET` | Payment problem diagnosis & refund tracker |
-| `/api/resolve/tickets` / `/:id` / `/:id/advance` | `GET`/`POST` | Simulated support case management |
-| `/api/ai/chat` | `POST` | Multilingual tool-grounded AI companion |
-| `/api/reports/weekly` | `GET` | Weekly Financial Health Report |
-| `/api/security/overview` / `/consents/:type` / `/data` | `GET`/`PUT`/`DELETE` | Consent management, audit logs & wipe |
-
----
-
-## Known Limitations & Future Roadmap
-
-- **Synthetic Data & Simulated Resolution**: All UPI transactions, bank reconciliation timelines, and support tickets are simulated locally. No real Paytm, NPCI, or bank APIs are called.
-- **Voice Support**: Voice input/output relies on the browser's Web Speech API (`SpeechRecognition` / `speechSynthesis`), which varies across browsers.
-- **Future Roadmap**: RBI Account Aggregator (AA) integration, Paytm UPI partner API webhooks, merchant-verified VPA registry lookup, and Supabase RLS production deployment.
+npm
